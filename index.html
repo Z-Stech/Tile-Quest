@@ -1,19 +1,51 @@
 <!doctype html>
 <html lang="en">
+
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<meta name="theme-color" content="#170b2e"><meta name="description" content="Tile Quest is an offline adventure quiz game. Choose a random category, answer questions, earn coins and XP, and build your daily streak.">
-<meta property="og:title" content="Tile Quest — Offline Quiz Adventure"><meta property="og:description" content="Spin into a new quiz challenge every level.">
-<title>Tile Quest — Offline Quiz Adventure</title>
-<style>
-:root{color-scheme:dark;--bg:#130923;--panel:#24143c;--panel2:#352052;--line:#694b8c;--purple:#b98aff;--gold:#ffd879;--muted:#c9b9df;--green:#67e5ae}
-*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at top,#49256e 0,#1c1030 42%,#10071d 100%);color:#fff;font:15px system-ui,-apple-system,Segoe UI,sans-serif;min-height:100vh}
-button{font:inherit;color:inherit;cursor:pointer}.app{max-width:620px;margin:auto;padding:14px 13px 36px}.top{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:13px}.brand{font-size:21px;font-weight:950;letter-spacing:.5px}.brand span{color:var(--gold)}.stats{display:flex;gap:6px}.pill{background:#382451;border:1px solid var(--line);border-radius:12px;padding:7px 10px;font-weight:800;font-size:13px}
-.hero,.panel{background:linear-gradient(145deg,#392052,#211333);border:1px solid var(--line);border-radius:18px;padding:15px;margin-bottom:12px;box-shadow:0 10px 28px #0003}.herohead,.row{display:flex;align-items:center;justify-content:space-between;gap:10px}.eyebrow{font-size:11px;letter-spacing:1.2px;color:#d9c4ff;text-transform:uppercase}.hero h1{margin:5px 0;font-size:24px}.muted{color:var(--muted);font-size:13px}.bar{height:9px;background:#160d24;border-radius:20px;overflow:hidden;margin-top:12px}.bar>i{display:block;height:100%;width:0;background:linear-gradient(90deg,#a66bff,#ffd879);transition:width .3s}.actions{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin-bottom:12px}.action,.primary,.secondary,.choice{border:1px solid var(--line);background:#35204f;border-radius:12px;padding:11px 7px;font-weight:800}.action{font-size:12px}.primary{background:linear-gradient(110deg,#8e52ca,#65349d);border-color:#bd8df2;width:100%;padding:13px}.secondary{width:100%;margin-top:8px}.map{display:grid;grid-template-columns:repeat(5,1fr);gap:7px}.tile{aspect-ratio:1;border:1px solid #78569a;border-radius:12px;background:linear-gradient(145deg,#493064,#2c1b40);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;box-shadow:inset 0 -4px #12091c88}.tile:disabled{opacity:.45}.tile span:first-child{font-size:23px}.tile small{font-size:9px;color:#dfd0f0}.tile.done{background:linear-gradient(145deg,#245b49,#183c32);border-color:#69cda3}.tile.treasure{border-color:#e8bd5d}
-.modalback{position:fixed;inset:0;background:#080410eF;display:none;align-items:center;justify-content:center;padding:12px;z-index:5}.modalback.show{display:flex}.modal{width:min(540px,100%);max-height:92vh;overflow:auto;background:linear-gradient(150deg,#382052,#1c102c);border:1px solid #9165bd;border-radius:20px;padding:17px;box-shadow:0 20px 70px #0009}.modal h2{margin:0 0 7px}.modal p{color:var(--muted);font-size:13px}.choices{display:grid;gap:9px}.choice{text-align:left;display:flex;justify-content:space-between;align-items:center;padding:13px;background:#35204e}.choice small{display:block;color:#d7c4ed;font-weight:500;margin-top:3px}.easy{border-color:#55c995}.medium{border-color:#e9bd63}.hard{border-color:#dc7b9b}.spinbox{height:150px;overflow:hidden;border:1px solid #8c65b4;border-radius:15px;background:#1a1028;margin:13px 0;position:relative}.spinitems{display:grid;gap:7px;padding:10px;transition:transform .6s}.spinitem{padding:10px;text-align:center;background:#40285c;border-radius:10px;font-weight:850}.spinbox:after{content:"";position:absolute;inset:0;border-top:2px solid #ffd879;border-bottom:2px solid #ffd879;pointer-events:none;opacity:.7}
-.answers{display:grid;grid-template-columns:1fr 1fr;gap:8px}.answer{border:1px solid #815da4;background:#432b60;border-radius:12px;padding:13px 8px;font-weight:750;min-height:48px}.answer.correct{background:#1d5940;border-color:#63dfa5}.answer.wrong{background:#713849;border-color:#f08ba4}.answer:disabled{opacity:.95}.qmeta{display:flex;justify-content:space-between;font-size:12px;font-weight:800;color:#dfcefa}.timer{height:8px;background:#140c20;border-radius:20px;margin:9px 0 15px;overflow:hidden}.timer i{display:block;height:100%;width:100%;background:linear-gradient(90deg,#c49aff,#ffcf6a)}.note{background:#40285b;border-radius:11px;padding:10px;margin-top:10px;font-size:13px}.footer{text-align:center;color:#a18ab9;font-size:10px;margin:14px 0}.badgegrid{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}.badge{padding:12px;background:#2d1b42;border:1px solid #61447d;border-radius:12px}.badge.dim{opacity:.4}.streak{font-size:30px;font-weight:950;color:var(--gold)}.hidden{display:none!important}
-@keyframes drop{0%{transform:translateY(-180px);opacity:.2}100%{transform:translateY(0);opacity:1}}.drop{animation:drop .7s cubic-bezier(.2,.8,.2,1)}@media(min-width:520px){.app{padding-top:22px}.tile span:first-child{font-size:27px}}
-</style></head>
+<meta charset="UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<meta name="theme-color" content="#170b2e">
+
+<title>Tile Quest - Free Offline Trivia Quiz Game</title>
+
+<meta name="description" content="Play Tile Quest, a fun free offline trivia quiz game! Spin the wheel, discover random quiz categories, answer exciting questions, earn coins, unlock levels and build your knowledge.">
+
+<meta name="keywords" content="Tile Quest, Trivia Quiz Game, Free Quiz Game, Offline Quiz, Spin Wheel Quiz, General Knowledge Quiz, Brain Games, Educational Games, Knowledge Challenge">
+
+<meta name="robots" content="index, follow">
+
+<meta name="author" content="Tile Quest">
+
+<meta property="og:type" content="website">
+<meta property="og:title" content="Tile Quest - Free Trivia Quiz Adventure">
+<meta property="og:description" content="Spin the wheel, answer exciting quiz questions, earn coins and unlock new levels in Tile Quest!">
+<meta property="og:site_name" content="Tile Quest">
+
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Tile Quest - Trivia Quiz Game">
+<meta name="twitter:description" content="Explore categories, answer questions and become a quiz champion!">
+
+<link rel="icon" href="favicon.png">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "Tile Quest",
+  "applicationCategory": "GameApplication",
+  "operatingSystem": "Web",
+  "description": "A free offline trivia quiz adventure game featuring random category spins, quiz questions, coins, XP and level progression.",
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  }
+}
+</script>
+
+</head>
 <body><main class="app">
 <header class="top"><div class="brand">🧭 TILE <span>QUEST</span></div><div class="stats"><div class="pill">🪙 <b id="coins">0</b></div><div class="pill">⭐ <b id="xp">0</b></div></div></header>
 <section class="hero"><div class="herohead"><span class="eyebrow">Offline adventure</span><span class="pill">Level <b id="level">1</b></span></div><h1>Explore the Unknown</h1><div class="muted" id="levelcopy">Complete 7 of 10 questions to clear this level.</div><div class="row muted" style="margin-top:10px"><span id="progresscopy">0 / 10 correct</span><span id="streakcopy">🔥 0 day streak</span></div><div class="bar"><i id="progress"></i></div></section>
